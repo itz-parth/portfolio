@@ -72,7 +72,7 @@ export default function Hero({ onOpenPalette }) {
           <div className="reveal relative z-30 flex items-center justify-between gap-4">
             <a href="#top" className="flex items-center gap-3">
               <img
-                src="/avatar.webp"
+                src={`${import.meta.env.BASE_URL}avatar.webp`}
                 alt={profile.name}
                 className="size-9 rounded-full border border-cream/30 object-cover"
               />
@@ -156,7 +156,7 @@ export default function Hero({ onOpenPalette }) {
           >
             <span className="hero-halo" />
             <img
-              src="/portrait.webp"
+              src={`${import.meta.env.BASE_URL}portrait.webp`}
               alt=""
               fetchPriority="high"
               className="reveal-portrait relative z-10 w-full drop-shadow-[0_24px_32px_rgba(18,11,7,0.5)]"
@@ -291,7 +291,7 @@ export default function Hero({ onOpenPalette }) {
                 </div>
               </div>
               <p className="eyebrow mt-2.5 text-muted">
-                View PDF · 1 page · <a href="/llms.txt" target="_blank" rel="noreferrer" className="underline decoration-cream/30 hover:text-cream">llms.txt</a>
+                View PDF · 1 page · <a href={`${import.meta.env.BASE_URL}llms.txt`} target="_blank" rel="noreferrer" className="underline decoration-cream/30 hover:text-cream">llms.txt</a>
               </p>
             </div>
 

@@ -78,7 +78,7 @@ export default function CommandPalette({
       hint: "MX Spec",
       icon: FileText,
       run: () => {
-        window.open("/llms.txt", "_blank", "noreferrer");
+        window.open(`${import.meta.env.BASE_URL}llms.txt`, "_blank", "noreferrer");
         onClose();
       },
     },

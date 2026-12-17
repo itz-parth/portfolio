@@ -1,12 +1,14 @@
 // Single source of truth for portfolio copy, architecture specs, and metadata.
 
+const BASE = import.meta.env.BASE_URL;
+
 export const profile = {
   name: "Partha Pratim Manna",
   firstName: "Partha",
   role: "FULL-STACK · AI SYSTEMS · CLOUD & INFRA",
   location: "Pune, India",
   email: "parthapm2018@gmail.com",
-  resume: "/resume.pdf",
+  resume: `${BASE}resume.pdf`,
   headlineStart: "Jack of all trades. Master of",
   headlineAccent: "Agentic Workflows.",
   subheadline:
@@ -22,7 +24,7 @@ export const profile = {
       href: "https://www.linkedin.com/in/partha-pratim-manna-786b4a282/",
     },
     { label: "LeetCode", href: "https://leetcode.com/u/parthapm2018/" },
-    { label: "Download Resume", href: "/resume.pdf", download: true },
+    { label: "Download Resume", href: `${BASE}resume.pdf`, download: true },
   ],
 };
 

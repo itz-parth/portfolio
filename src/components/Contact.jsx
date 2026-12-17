@@ -129,7 +129,7 @@ export default function Contact() {
           </p>
           <div className="flex items-center gap-4 font-mono text-[11px]">
             <a
-              href="/llms.txt"
+              href={`${import.meta.env.BASE_URL}llms.txt`}
               target="_blank"
               rel="noreferrer"
               className="text-sand/75 transition hover:text-cream"
