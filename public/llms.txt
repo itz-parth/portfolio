@@ -1,0 +1,32 @@
+# Partha Pratim Manna — Portfolio (Machine Experience / llms.txt)
+
+> Full-Stack, AI Systems & Cloud Infrastructure Engineer based in Pune, India.
+> "Jack of all trades. Master of Agentic Workflows."
+
+## Summary
+- **Role:** Cloud and Infra Management Engineer at LTIMindtree (Aug 2026 – Present)
+- **Education:** BCA, Institute of Engineering and Management (IEM), Kolkata (2023 – 2026) · 8.6 / 10.0 CGPA
+- **Focus:** Real-time WebSocket systems, agentic AI orchestration, FastAPI/React full-stack builds, and AWS/Azure cloud operations.
+- **Contact:** parthapm2018@gmail.com
+- **GitHub:** https://github.com/itz-parth
+- **LinkedIn:** https://www.linkedin.com/in/partha-pratim-manna-786b4a282/
+- **Resume:** /resume.pdf
+
+## Spotlight Engineering Builds
+1. **Aura — Real-Time Social Listening Platform**
+   - Stack: FastAPI, Async SQLAlchemy, React, Tailwind CSS, Socket.IO
+   - Highlights: ~18ms bidirectional Socket.IO sync, Host vs. Guest RBAC room governance, non-blocking DB I/O.
+   - Live: https://aura-opal-pi.vercel.app/ | Repo: https://github.com/itz-parth/AURA
+
+2. **RoastMyResume — AI Resume & ATS Analyzer**
+   - Stack: Python, FastAPI, React, pypdf, python-docx, LLM APIs, Render
+   - Highlights: Multi-format document sanitization, structured Pydantic LLM evaluation, JD keyword gap analysis.
+   - Live: https://roast-my-resume-chi.vercel.app/ | Repo: https://github.com/itz-parth/RoastMyResume
+
+## Additional Builds
+- **Driver Behavior Assessment System** (60fps facial landmark drowsiness detection · Python, OpenCV, Streamlit)
+- **Skin Compatibility Analyzer** (500+ cosmetic ingredients indexed · React, FastAPI, Scikit-learn)
+- **Local Computer-Vision Photo Clustering** (1,200+ photos clustered locally · Python, OpenCV, PyTorch, Docker)
+
+## Agentic Shipping Workflow
+1. Spec -> 2. Multi-Model Routing -> 3. Terminal-First Execution -> 4. Human Architectural Review -> 5. Deployed Build

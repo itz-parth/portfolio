@@ -1,0 +1,380 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  /* 60-30-10 Semantic Color System */
+  --color-obsidian: #120b07;
+  --color-espresso: #1c120c;
+  --color-cocoa: #281a12;
+  --color-burnt: #8d4e2b;
+  --color-terracotta: #d9824b;
+  --color-copper: #d9824b;
+  --color-specular: #f0b48a;
+  --color-cream: #f6efe6;
+  --color-sand: #ccb9a7;
+  --color-muted: #8f7a6a;
+  --color-sage: #5da38e;
+}
+
+:root {
+  --surface-base: #120b07;
+  --surface-raised: #1c120c;
+  --surface-overlay: #281a12;
+  --border-subtle: rgba(246, 239, 230, 0.08);
+  --border-accent: rgba(217, 130, 75, 0.35);
+  --text-primary: #f6efe6;
+  --text-secondary: #ccb9a7;
+  --text-muted: #8f7a6a;
+  --accent-primary: #d9824b;
+  --accent-specular: #f0b48a;
+  --signal-live: #5da38e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-base);
+    color: var(--text-primary);
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    @apply bg-obsidian font-sans text-cream antialiased;
+  }
+
+  @media (min-width: 1024px) {
+    body.has-proximity-snap {
+      scroll-snap-type: y proximity;
+    }
+  }
+
+  ::selection {
+    @apply bg-cream text-espresso;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 2px;
+  }
+}
+
+/* Warm terracotta surface behind the hero. */
+.hero-surface {
+  background: radial-gradient(
+    circle at 62% 38%,
+    #d49160 0%,
+    #b87243 38%,
+    #8f4f2b 78%,
+    #733b1d 100%
+  );
+}
+
+/* Deep terracotta band used for the contact callout. */
+.contact-surface {
+  background: linear-gradient(125deg, #b56e3f 0%, #7c4222 48%, #2a170e 100%);
+}
+
+/* Small uppercase label used above every section title. */
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+}
+
+/* Simple entrance animation used in the hero. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---------- Hero motion ---------- */
+
+/* Soft light that drifts behind the terracotta hero. */
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  animation: glow-drift 28s ease-in-out infinite;
+}
+
+.hero-glow-1 {
+  top: -10%;
+  left: 10%;
+  width: 48%;
+  height: 55%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 220 180 / 0.28),
+    transparent
+  );
+}
+
+.hero-glow-2 {
+  right: -6%;
+  bottom: -12%;
+  width: 46%;
+  height: 55%;
+  background: radial-gradient(closest-side, rgb(120 50 18 / 0.35), transparent);
+  animation-duration: 38s;
+  animation-direction: reverse;
+}
+
+/* Film grain so the flat gradient never looks like a still image. */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.11;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Each letter of the name rises in on load. */
+.hero-letter {
+  display: inline-block;
+  will-change: transform;
+  animation: letter-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* A subtle band of light that sweeps across the headline. */
+.hero-name-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: soft-light;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgb(255 244 230 / 0.18) 50%,
+    transparent 58%
+  );
+  will-change: transform;
+  animation: name-sheen 7.5s 2.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+/* Soft glow behind the portrait. */
+.hero-halo {
+  position: absolute;
+  inset: -8% -4% 4%;
+  z-index: 0;
+  border-radius: 9999px;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 196 140 / 0.35),
+    transparent 72%
+  );
+  animation: halo-breathe 7s ease-in-out infinite;
+}
+
+/* Entrance, then a slow float so the portrait never feels frozen. */
+.reveal-portrait {
+  animation:
+    portrait-in 1s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both,
+    portrait-float 9s 1.6s ease-in-out infinite;
+}
+
+@keyframes glow-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6%, 8%, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(-7%, 3%, 0) scale(0.94);
+  }
+}
+
+@keyframes letter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(105%) rotate(4deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes name-sheen {
+  0%,
+  62% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  92%,
+  100% {
+    transform: translateX(160%) skewX(-18deg);
+  }
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    transform: translateY(2rem) scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Scroll-triggered section & staggered item reveals. */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-section.is-visible .reveal-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Tier 1: CSS 3D tilt, specular copper sheen & preserve-3d depth */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+  will-change: transform;
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(240, 180, 138, 0.13),
+    transparent 65%
+  );
+}
+
+.tilt-card:hover .tilt-glare {
+  opacity: 1;
+}
+
+.depth-layer {
+  transform: translateZ(26px);
+}
+
+/* Glassmorphism 2.0 dock */
+.glass-dock {
+  background: rgba(28, 18, 12, 0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(246, 239, 230, 0.09);
+  box-shadow:
+    inset 0 1px 0 0 rgba(246, 239, 230, 0.14),
+    0 18px 40px -12px rgba(10, 5, 2, 0.7);
+}
+
+/* Selective proximity snap band */
+@media (min-width: 1024px) {
+  .snap-band {
+    scroll-snap-align: start;
+    min-height: 100svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .hero-letter,
+  .hero-halo,
+  .hero-glow,
+  .reveal-portrait {
+    animation: none;
+  }
+
+  .hero-name-sheen {
+    display: none;
+  }
+
+  .hero-letter {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-section,
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
