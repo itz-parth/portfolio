@@ -49,7 +49,7 @@ export default function SectionRail({ onNavigate }) {
               }
             }}
             aria-label={`Jump to ${item.label}`}
-            className="group flex items-center gap-2 font-mono text-[10px]"
+            className="group flex items-center gap-2 font-mono text-[10px] focus:ring-2 focus:ring-copper focus:outline-none rounded-full p-1"
           >
             <span
               className={`transition duration-200 ${

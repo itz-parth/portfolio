@@ -67,7 +67,25 @@
   :focus-visible {
     outline: 2px solid var(--color-copper);
     outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(217, 130, 75, 0.25);
   }
+
+/* Organic pulse for status badges */
+@keyframes badge-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.badge-pulse {
+  animation: badge-pulse 3s ease-in-out infinite;
+}
 }
 
 /* Warm terracotta surface behind the hero. */
@@ -376,5 +394,22 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .tilt-card,
+  .tilt-glare {
+    transition: none !important;
+    transform: none !important;
+    transform-style: flat !important;
+  }
+
+  .tilt-card:hover .tilt-glare {
+    opacity: 0 !important;
+  }
+
+  .badge-pulse {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

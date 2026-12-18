@@ -125,6 +125,8 @@ function ResumeVisual({ isVisible }) {
 }
 
 function ArchitectureView({ architecture }) {
+  if (!architecture?.layers) return null;
+
   return (
     <div className="relative flex h-[230px] flex-col gap-5 border-b border-cream/10 bg-[#100906] p-5 sm:p-6">
       <div className="flex h-[140px] flex-col gap-2">
@@ -213,15 +215,27 @@ function TiltSpotlightCard({
         </div>
       </div>
 
-      {viewMode === "preview" ? (
-        project.id === "aura" ? (
-          <AuraVisual />
-        ) : (
-          <ResumeVisual isVisible={isVisible} />
-        )
-      ) : (
-        <ArchitectureView architecture={project.architecture} />
-      )}
+      {/* Preview | Architecture content with smooth cross-fade tab transition */}
+      <div className="relative min-h-[230px] overflow-hidden">
+        <div
+          className={`absolute inset-0 transition-opacity duration-300 ease-in-out ${
+            viewMode === "preview" ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
+        >
+          {project.id === "aura" ? (
+            <AuraVisual />
+          ) : (
+            <ResumeVisual isVisible={isVisible} />
+          )}
+        </div>
+        <div
+          className={`absolute inset-0 transition-opacity duration-300 ease-in-out ${
+            viewMode === "architecture" ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
+        >
+          <ArchitectureView architecture={project.architecture} />
+        </div>
+      </div>
 
       <div className="flex flex-1 flex-col gap-5 p-6 sm:p-8">
         <div className="space-y-3">
@@ -259,7 +273,7 @@ function TiltSpotlightCard({
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`Live Demo for ${project.title}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-copper/40 bg-copper/15 px-4 py-1.5 text-copper transition hover:border-copper hover:bg-copper hover:text-obsidian"
+                className="inline-flex items-center gap-1.5 rounded-full border border-copper/40 bg-copper/15 px-4 py-1.5 text-copper transition hover:border-copper hover:bg-copper hover:text-obsidian focus:ring-2 focus:ring-copper focus:outline-none"
               >
                 Live Demo ↗
               </a>
@@ -268,7 +282,7 @@ function TiltSpotlightCard({
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`GitHub repository for ${project.title}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 bg-cocoa/80 px-4 py-1.5 text-sand transition hover:border-cream/40 hover:text-cream"
+                className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 bg-cocoa/80 px-4 py-1.5 text-sand transition hover:border-cream/40 hover:text-cream focus:ring-2 focus:ring-copper focus:outline-none"
               >
                 GitHub
               </a>
@@ -277,7 +291,7 @@ function TiltSpotlightCard({
             <button
               type="button"
               onClick={() => onOpenDrawer(project)}
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-specular transition hover:text-cream"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-specular transition hover:text-cream focus:ring-2 focus:ring-copper focus:outline-none"
             >
               <BookOpen className="size-3.5" />
               Case Study
@@ -393,7 +407,7 @@ export default function Projects() {
                             target="_blank"
                             rel="noreferrer"
                             aria-label={`GitHub repository for ${project.title}`}
-                            className="text-sand transition hover:text-cream"
+                            className="text-sand transition hover:text-cream focus:ring-2 focus:ring-copper focus:outline-none rounded-lg focus-visible:ring-2 focus-visible:ring-copper"
                           >
                             GitHub ↗
                           </a>

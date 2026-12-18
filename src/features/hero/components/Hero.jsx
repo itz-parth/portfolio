@@ -72,7 +72,7 @@ export default function Hero() {
               <span className="font-display text-base font-bold tracking-tight">
                 {profile.name}
               </span>
-              <span className="hidden items-center gap-1.5 rounded-full border border-sage/40 bg-obsidian/55 px-2.5 py-0.5 font-mono text-[10px] text-sage sm:inline-flex">
+              <span className="hidden items-center gap-1.5 rounded-full border border-sage/40 bg-obsidian/55 px-2.5 py-0.5 font-mono text-[10px] text-sage sm:inline-flex badge-pulse">
                 <span className="size-1.5 rounded-full bg-sage" />
                 Available
               </span>

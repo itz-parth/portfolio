@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { ArrowUp, Command } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { navLinks } from "../../../content";
 
-export default function FloatingNav({ onNavigate, onOpenPalette }) {
+export default function FloatingNav({ onNavigate }) {
   const [visible, setVisible] = useState(false);
   const [activeId, setActiveId] = useState("");
   const [progress, setProgress] = useState(0);
@@ -100,7 +100,7 @@ export default function FloatingNav({ onNavigate, onOpenPalette }) {
               onClick={(e) => handleLinkClick(e, link.href)}
               tabIndex={visible ? undefined : -1}
               aria-current={isActive ? "location" : undefined}
-              className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+              className={`rounded-full px-3 py-1.5 text-xs font-medium transition focus:ring-2 focus:ring-copper focus:outline-none ${
                 isActive
                   ? "bg-copper text-obsidian font-semibold shadow-sm"
                   : "text-cream/75 hover:bg-white/5 hover:text-cream"
@@ -113,27 +113,13 @@ export default function FloatingNav({ onNavigate, onOpenPalette }) {
 
         <span className="mx-0.5 h-3.5 w-px bg-cream/15" aria-hidden="true" />
 
-        {onOpenPalette && (
-          <button
-            type="button"
-            onClick={onOpenPalette}
-            tabIndex={visible ? undefined : -1}
-            aria-label="Open command palette"
-            title="Command Palette (Ctrl/Cmd + K)"
-            className="hidden items-center gap-1 rounded-full px-2.5 py-1.5 font-mono text-[10px] text-sand transition hover:bg-white/10 hover:text-cream sm:inline-flex"
-          >
-            <Command className="size-3" />
-            <span>K</span>
-          </button>
-        )}
-
         <a
           href="#top"
           onClick={(e) => handleLinkClick(e, "#top")}
           tabIndex={visible ? undefined : -1}
           aria-label="Back to top"
           title="Back to top"
-          className="grid size-7 place-items-center rounded-full text-cream/75 transition hover:bg-white/10 hover:text-cream"
+          className="grid size-7 place-items-center rounded-full text-cream/75 transition hover:bg-white/10 hover:text-cream focus:ring-2 focus:ring-copper focus:outline-none"
         >
           <ArrowUp className="size-3.5" />
         </a>

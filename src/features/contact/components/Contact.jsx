@@ -74,7 +74,7 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="flex h-12 items-center gap-3 rounded-full bg-cream px-5 text-sm font-semibold text-espresso shadow-xl transition hover:bg-white sm:px-6"
+                className="flex h-12 items-center gap-3 rounded-full bg-cream px-5 text-sm font-semibold text-espresso shadow-xl transition hover:bg-white sm:px-6 focus:ring-2 focus:ring-copper focus:outline-none"
               >
                 <span>{profile.email}</span>
                 <span className="inline-flex items-center gap-1 rounded bg-espresso/10 px-2 py-0.5 font-mono text-[11px]">
@@ -95,7 +95,7 @@ export default function Contact() {
                 href={`mailto:${profile.email}`}
                 aria-label={`Email ${profile.name}`}
                 title="Open in mail client"
-                className="grid size-12 shrink-0 place-items-center rounded-full border border-cream/20 bg-obsidian/70 text-cream transition hover:border-cream/50 hover:bg-obsidian"
+                className="grid size-12 shrink-0 place-items-center rounded-full border border-cream/20 bg-obsidian/70 text-cream transition hover:border-cream/50 hover:bg-obsidian focus:ring-2 focus:ring-copper focus:outline-none"
               >
                 <Mail className="size-4" />
               </a>
@@ -112,7 +112,7 @@ export default function Contact() {
                     target={social.download ? undefined : "_blank"}
                     rel="noreferrer"
                     download={social.download}
-                    className="flex items-center gap-1 rounded-full border border-cream/15 bg-obsidian/70 px-4 py-2 transition hover:border-cream/40 hover:bg-obsidian"
+                    className="flex items-center gap-1 rounded-full border border-cream/15 bg-obsidian/70 px-4 py-2 transition hover:border-cream/40 hover:bg-obsidian focus:ring-2 focus:ring-copper focus:outline-none"
                   >
                     {social.label}
                     {social.download && <Download className="size-3.5" />}

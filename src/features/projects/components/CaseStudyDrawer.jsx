@@ -46,10 +46,36 @@ export default function CaseStudyDrawer({ project, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close case study"
-            className="grid size-9 shrink-0 place-items-center rounded-lg border border-cream/15 bg-cocoa text-sand transition hover:border-copper/50 hover:text-cream"
+            className="grid size-9 shrink-0 place-items-center rounded-lg border border-cream/15 bg-cocoa text-sand transition hover:border-copper/50 hover:text-cream focus:ring-2 focus:ring-copper focus:outline-none"
           >
             <X className="size-4" />
           </button>
+        </div>
+
+        {/* Key metric callout strip */}
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 border border-cream/10 rounded-xl bg-cocoa/40 p-5">
+          <div className="rounded-lg border border-cream/10 bg-obsidian/50 p-4">
+            <p className="font-mono text-[10px] uppercase tracking-wider text-copper">Live Demo</p>
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-1 block text-sm font-medium text-cream transition hover:text-specular underline decoration-cream/30 hover:decoration-cream"
+            >
+              Open Live ↗
+            </a>
+          </div>
+          <div className="rounded-lg border border-cream/10 bg-obsidian/50 p-4">
+            <p className="font-mono text-[10px] uppercase tracking-wider text-copper">Repository</p>
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-1 block text-sm font-medium text-cream transition hover:text-specular underline decoration-cream/30 hover:decoration-cream"
+            >
+              Inspect Code ↗
+            </a>
+          </div>
         </div>
 
         <div className="mt-6 flex-1 space-y-6">
