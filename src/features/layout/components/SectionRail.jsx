@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { sectionRail } from "../content";
+import { sectionRail } from "../../../content";
 
 export default function SectionRail({ onNavigate }) {
   const [activeId, setActiveId] = useState("top");

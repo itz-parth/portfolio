@@ -29,11 +29,10 @@ export const profile = {
 };
 
 export const navLinks = [
-  { id: "workflow", index: "02", label: "Workflow", href: "#workflow" },
-  { id: "projects", index: "03", label: "Projects", href: "#projects" },
-  { id: "lab", index: "04", label: "3D & Stack", href: "#lab" },
-  { id: "experience", index: "05", label: "Experience", href: "#experience" },
-  { id: "contact", index: "06", label: "Contact", href: "#contact" },
+  { id: "projects", index: "02", label: "Projects", href: "#projects" },
+  { id: "lab", index: "03", label: "Stack", href: "#lab" },
+  { id: "experience", index: "04", label: "Experience", href: "#experience" },
+  { id: "contact", index: "05", label: "Contact", href: "#contact" },
 ];
 
 export const sectionRail = [
@@ -269,7 +268,7 @@ export const stackGroups = [
     items: ["AWS", "Azure", "Docker", "Linux", "Git", "Render", "REST APIs"],
   },
   {
-    title: "3D & Creative Tech",
-    items: ["WebGL / Canvas 3D", "Blender", "CSS 3D", "GLSL Shaders"],
+    title: "Frontend & UI Systems",
+    items: ["React", "JavaScript", "TypeScript", "Tailwind CSS", "HTML5", "CSS3", "REST APIs"],
   },
 ];

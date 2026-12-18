@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, Download, Mail } from "lucide-react";
-import { profile } from "../content";
-import { useReveal } from "../hooks/useReveal";
+import { profile } from "../../../content";
+import { useReveal } from "../../../shared/hooks/useReveal";
 
 function useISTClock() {
   const [time, setTime] = useState("");

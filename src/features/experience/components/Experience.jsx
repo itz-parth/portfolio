@@ -1,6 +1,6 @@
-import SectionHeading from "./SectionHeading";
-import { education, experience } from "../content";
-import { useReveal } from "../hooks/useReveal";
+import SectionHeading from "../../../shared/components/SectionHeading";
+import { education, experience } from "../../../content";
+import { useReveal } from "../../../shared/hooks/useReveal";
 
 export default function Experience() {
   const { ref, isVisible } = useReveal();

@@ -1,20 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
-import Hero from "./components/Hero";
-import AgenticEdge from "./components/AgenticEdge";
-import Projects from "./components/Projects";
-import Stack from "./components/Stack";
-import Experience from "./components/Experience";
-import Contact from "./components/Contact";
-import FloatingNav from "./components/FloatingNav";
-import SectionRail from "./components/SectionRail";
-import CommandPalette from "./components/CommandPalette";
+import { Hero } from "./features/hero";
+import { Projects } from "./features/projects";
+import { Stack } from "./features/stack";
+import { Experience } from "./features/experience";
+import { Contact } from "./features/contact";
+import { FloatingNav, SectionRail } from "./features/layout";
 
 export default function App() {
   const lenisRef = useRef(null);
-  const [selectedTech, setSelectedTech] = useState(null);
-  const [wireframe, setWireframe] = useState(true);
-  const [paletteOpen, setPaletteOpen] = useState(false);
 
   // Initialize Lenis smooth scroll when reduced motion is not requested.
   useEffect(() => {
@@ -71,19 +65,6 @@ export default function App() {
     }
   }, []);
 
-  const handleSelectTech = useCallback(
-    (tech) => {
-      setSelectedTech((prev) => {
-        const next = prev === tech ? null : tech;
-        if (next) {
-          scrollToTarget("#projects");
-        }
-        return next;
-      });
-    },
-    [scrollToTarget],
-  );
-
   return (
     <div className="min-h-screen bg-obsidian text-cream">
       <a
@@ -93,36 +74,16 @@ export default function App() {
         Skip to content
       </a>
 
-      <FloatingNav
-        onNavigate={scrollToTarget}
-        onOpenPalette={() => setPaletteOpen(true)}
-      />
+      <FloatingNav onNavigate={scrollToTarget} />
       <SectionRail onNavigate={scrollToTarget} />
 
-      <Hero onOpenPalette={() => setPaletteOpen(true)} />
+      <Hero />
       <main>
-        <AgenticEdge />
-        <Projects
-          selectedTech={selectedTech}
-          onClearTech={() => setSelectedTech(null)}
-        />
-        <Stack
-          selectedTech={selectedTech}
-          onSelectTech={handleSelectTech}
-          wireframe={wireframe}
-          onToggleWireframe={setWireframe}
-        />
+        <Projects />
+        <Stack />
         <Experience />
         <Contact />
       </main>
-
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        onNavigate={scrollToTarget}
-        wireframe={wireframe}
-        onToggleWireframe={setWireframe}
-      />
     </div>
   );
 }

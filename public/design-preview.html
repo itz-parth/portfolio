@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partha Pratim Manna — Portfolio Design Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../src/design-system.css" />
+  <style>
+    body { margin: 0; background: var(--ds-bg-canvas); color: var(--ds-text-primary); font-family: var(--ds-font-sans); }
+    .page { min-height: 100vh; }
+    .ds-section { scroll-margin-top: 80px; }
+  </style>
+</head>
+<body>
+  <a href="#selected-work" class="sr-only">Skip to content</a>
+
+  <!-- ============ NAV / TOPBAR ============ -->
+  <nav id="topbar" class="ds-nav" aria-label="Main navigation">
+    <a href="#" class="ds-nav-brand">Partha Pratim Manna</a>
+    <ul class="ds-nav-links">
+      <li><a href="#work" class="ds-nav-link">Work</a></li>
+      <li><a href="#background" class="ds-nav-link">Background</a></li>
+      <li><a href="#lab" class="ds-nav-link">Lab</a></li>
+      <li><a href="resume.pdf" class="ds-nav-link" download>CV ↗</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============ BAND 01 — HERO ============ -->
+  <header class="ds-hero ds-section" id="hero">
+    <div class="ds-hero-panel ds-hero-terracotta">
+      <div class="ds-hero-eyebrow">00 · Operating Principle</div>
+      <h1 class="ds-hero-headline">
+        Jack of all trades. Master of <span class="serif">Agentic Workflows.</span>
+      </h1>
+      <p class="ds-hero-subhead">
+        I architect full-stack systems, cloud infrastructure, and AI pipelines. Give me 48 hours and a spec—I'll ramp on any stack and ship production code.
+      </p>
+      <div class="ds-hero-ctas">
+        <button class="ds-btn-primary" onclick="openLab('workflow')">Explore builds</button>
+        <a href="resume.pdf" class="ds-btn-outlined" download>View CV</a>
+      </div>
+      <div class="ds-proof-points">
+        <div class="ds-proof-point"><span>•</span> Agentic-First</div>
+        <div class="ds-proof-point"><span>•</span> 2 Live</div>
+        <div class="ds-proof-point"><span>•</span> LTIMindtree</div>
+        <div class="ds-proof-point"><span>•</span> 48h</div>
+      </div>
+    </div>
+
+    <div class="ds-hero-panel ds-hero-espresso">
+      <div class="ds-hero-eyebrow">01 · Operating Principle</div>
+      <h2 class="ds-text-section-title" style="margin-bottom: var(--ds-space-6);">Spec → Route → Execute → Review → Deploy</h2>
+      <div style="border: var(--ds-border-hairline); border-radius: var(--ds-radius-lg); padding: var(--ds-space-6); background: var(--ds-bg-surface-elevated);">
+        <div style="font-weight: 600; font-size: 15px; color: var(--ds-text-primary); margin-bottom: var(--ds-space-3);">Resume</div>
+        <div class="ds-btn-outlined" style="display:inline-flex; align-items:center; gap: var(--ds-space-2); font-size:13px; padding: var(--ds-space-2) var(--ds-space-4);">View CV ↗ Download PDF · llms.txt</div>
+      </div>
+      <div style="margin-top: var(--ds-space-8); font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ds-text-muted);">
+        <div style="font-weight: 600; color: var(--ds-text-primary); margin-bottom: var(--ds-space-2);">Available</div>
+        <div>Pune, IN · Live IST</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ BAND 02 — SELECTED WORK ============ -->
+  <section class="ds-section" id="selected-work">
+    <div class="ds-container ds-band-padding-desktop">
+      <div class="ds-section-header">
+        <div class="ds-section-eyebrow">Selected Work |</div>
+        <h2 class="ds-section-title">Production systems built end-to-end.</h2>
+      </div>
+
+      <div class="ds-grid-12">
+        <!-- Project 01 — Aura -->
+        <div class="ds-project-card" onclick="openArch('aura')">
+          <div class="ds-project-visual">
+            <img src="https://via.placeholder.com/640x400/161310/F4EFEA?text=Aura+Visual" alt="Aura" style="width:100%; height:100%; object-fit:cover; display:block;" />
+          </div>
+          <div class="ds-project-content">
+            <div class="ds-project-eyebrow">01 · Real-Time Systems</div>
+            <h3 class="ds-project-title">Aura — Real-Time Social Listening Platform</h3>
+            <p class="ds-project-summary">
+              Synchronized YouTube listening rooms with host-authoritative playback, shared queues, and live chat.
+            </p>
+            <div class="ds-project-tags">
+              <span class="ds-project-tag">FastAPI</span>
+              <span class="ds-project-tag">Socket.IO</span>
+              <span class="ds-project-tag">Redis</span>
+              <span class="ds-project-tag">PostgreSQL</span>
+            </div>
+            <div class="ds-project-actions">
+              <a href="https://aura-opal-pi.vercel.app/" class="ds-project-action" target="_blank">Live Demo ↗</a>
+              <a href="https://github.com/itz-parth/AURA" class="ds-project-action" target="_blank">GitHub ↗</a>
+              <a href="#" class="ds-project-action" onclick="openArch('aura')">Architecture &amp; Trade-offs →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 02 — RoastMyResume -->
+        <div class="ds-project-card" onclick="openArch('resume')">
+          <div class="ds-project-visual">
+            <img src="https://via.placeholder.com/640x400/161310/F4EFEA?text=RoastMyResume+Visual" alt="RoastMyResume" style="width:100%; height:100%; object-fit:cover; display:block;" />
+          </div>
+          <div class="ds-project-content">
+            <div class="ds-project-eyebrow">02 · AI Systems</div>
+            <h3 class="ds-project-title">RoastMyResume — AI Resume &amp; ATS Analyzer</h3>
+            <p class="ds-project-summary">
+              Full-stack AI resume evaluation that parses messy PDF/DOCX layouts, scores ATS fit, and surfaces role-specific keyword gaps.
+            </p>
+            <div class="ds-project-tags">
+              <span class="ds-project-tag">Python</span>
+              <span class="ds-project-tag">FastAPI</span>
+              <span class="ds-project-tag">Pydantic</span>
+              <span class="ds-project-tag">LLM APIs</span>
+            </div>
+            <div class="ds-project-actions">
+              <a href="https://roast-my-resume-chi.vercel.app/" class="ds-project-action" target="_blank">Live Demo ↗</a>
+              <a href="https://github.com/itz-parth/RoastMyResume" class="ds-project-action" target="_blank">GitHub ↗</a>
+              <a href="#" class="ds-project-action" onclick="openArch('resume')">Architecture &amp; Trade-offs →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BAND 03 — BACKGROUND + LAB TRIGGERS ============ -->
+  <section class="ds-section" id="background">
+    <div class="ds-container ds-band-padding-desktop">
+      <div class="ds-grid-12">
+        <div class="ds-grid-12" style="grid-column: 1 / 8; border-right: var(--ds-border-hairline); padding-right: var(--ds-space-8);">
+          <div style="font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ds-text-muted); margin-bottom: var(--ds-space-4);">Credentials</div>
+
+          <div class="ds-credential-row">
+            <div>
+              <div class="ds-credential-org">LTIMindtree</div>
+              <div class="ds-credential-role">Cloud &amp; Infra Management Engineer · Pune, India</div>
+              <div style="font-size: 13px; color: var(--ds-text-muted); margin-top: var(--ds-space-1);">Aug 2026 – Present</div>
+            </div>
+            <div class="ds-credential-meta">
+              <div>Enterprise IT ops · ITIL v4</div>
+              <div>AWS · Azure</div>
+            </div>
+          </div>
+
+          <div class="ds-credential-row">
+            <div>
+              <div class="ds-credential-org">Institute of Engineering and Management (IEM), Kolkata</div>
+              <div class="ds-credential-role">Bachelor of Computer Applications (B.C.A.)</div>
+              <div style="font-size: 13px; color: var(--ds-text-muted); margin-top: var(--ds-space-1);">2023 – 2026 · 8.6 / 10.0 CGPA</div>
+            </div>
+            <div class="ds-credential-meta">
+              <div>Undergraduate</div>
+              <div>Kolkata, IN</div>
+            </div>
+          </div>
+
+          <a href="#" class="ds-credential-trigger" onclick="openLab('stack')">
+            <span>+ View Full Technical Stack</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <div style="grid-column: 8 / 13; padding-left: var(--ds-space-8);">
+          <div style="font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ds-text-muted); margin-bottom: var(--ds-space-4);">On-Demand Lab</div>
+
+          <div class="ds-lab-triggers">
+            <div class="ds-lab-card" onclick="openLab('spatial')">
+              <h4 class="ds-lab-card-title">3D &amp; Spatial Lab</h4>
+              <p class="ds-lab-card-desc">WebGL geometry &amp; Blender-to-web craft</p>
+            </div>
+            <div class="ds-lab-card" onclick="openLab('workflow')">
+              <h4 class="ds-lab-card-title">Agentic Workflow &amp; More Builds</h4>
+              <p class="ds-lab-card-desc">Spec-driven loop · Driver Drowsiness CV (IEM Project Lead) · Diversion Hackathon Skin Analyzer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BAND 04 — WHISPER FOOTER ============ -->
+  <footer class="ds-footer" id="contact">
+    <div class="ds-footer-inner">
+      <div>
+        <div class="ds-footer-tagline">Got a hard problem? Let's talk.</div>
+        <div class="ds-footer-location">Pune, India · Live IST</div>
+      </div>
+      <div class="ds-footer-links">
+        <button class="ds-copy-pill" id="copyPill" onclick="copyEmail()">
+          <span class="ds-copy-icon">📋</span>
+          <span id="pillText">parthapm2018@gmail.com</span>
+        </button>
+        <a href="https://github.com/itz-parth" class="ds-footer-link" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/partha-pratim-manna-786b4a282/" class="ds-footer-link" target="_blank">LinkedIn</a>
+        <a href="https://leetcode.com/u/parthapm2018/" class="ds-footer-link" target="_blank">LeetCode</a>
+        <a href="resume.pdf" class="ds-footer-link" download>Resume PDF</a>
+        <a href="llms.txt" class="ds-footer-link">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ DRAWER BACKDROP ============ -->
+  <div class="ds-drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+
+  <!-- ============ ARCHITECTURE SHEET ============ -->
+  <div class="ds-drawer" id="archDrawer">
+    <div class="ds-drawer-header">
+      <div class="ds-drawer-title" id="archTitle">Architecture</div>
+      <button class="ds-drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="ds-drawer-content" id="archContent">
+      <!-- Content injected via JS -->
+    </div>
+    <div class="ds-drawer-footer">
+      <a href="#" class="ds-btn-primary" style="width: fit-content;">Open Live Demo ↗</a>
+      <a href="#" class="ds-btn-outlined" style="width: fit-content;">View Source on GitHub</a>
+    </div>
+  </div>
+
+  <!-- ============ LABSHEET ============ -->
+  <div class="ds-drawer" id="labDrawer" style="width: var(--ds-labsheet-width); left: 50%; transform: translateX(-50%) translateY(100%); top: auto; bottom: 40px; border-radius: var(--ds-radius-lg);">
+    <div class="ds-drawer-header">
+      <div class="ds-drawer-title">On-Demand Lab</div>
+      <button class="ds-drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="ds-drawer-content" style="display:flex; gap: var(--ds-space-4);">
+      <div style="display:flex; flex-direction:column; gap: var(--ds-space-2); border-right: var(--ds-border-hairline); padding-right: var(--ds-space-4); min-width: 140px;">
+        <button onclick="switchLabTab('spatial')" class="ds-lab-tab active" id="tab-spatial">3D Spatial</button>
+        <button onclick="switchLabTab('workflow')" class="ds-lab-tab" id="tab-workflow">Agentic Workflow</button>
+        <button onclick="switchLabTab('stack')" class="ds-lab-tab" id="tab-stack">Full Stack &amp; Builds</button>
+      </div>
+      <div style="flex:1; padding-left: var(--ds-space-4);">
+        <div id="lab-tab-spatial" class="ds-lab-tab-panel">
+          <div style="background: var(--ds-bg-surface-elevated); border: var(--ds-border-hairline); border-radius: var(--ds-radius-md); height: 300px; display:flex; align-items:center; justify-content:center; color: var(--ds-text-muted); font-family: var(--ds-font-mono); font-size: 12px;">
+            WebGL Canvas — Lazy-mounted on open<br/><span style="font-size:11px; opacity:0.6;">Solid / Wireframe toggle</span>
+          </div>
+        </div>
+        <div id="lab-tab-workflow" class="ds-lab-tab-panel" style="display:none;">
+          <div style="font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ds-text-muted); margin-bottom: var(--ds-space-3);">Spec-to-ship loop</div>
+          <div style="display:flex; gap: var(--ds-space-3);">
+            <div style="flex:1; border: var(--ds-border-hairline); border-radius: var(--ds-radius-sm); padding: var(--ds-space-3); display:flex; align-items:center; gap: var(--ds-space-2); color: var(--ds-text-secondary); font-size: 13px;"><span style="color:var(--ds-accent-terracotta);">01</span> Spec</div>
+            <div style="flex:1; border: var(--ds-border-hairline); border-radius: var(--ds-radius-sm); padding: var(--ds-space-3); display:flex; align-items:center; gap: var(--ds-space-2); color: var(--ds-text-secondary); font-size: 13px;"><span style="color:var(--ds-accent-terracotta);">02</span> Route</div>
+            <div style="flex:1; border: var(--ds-border-hairline); border-radius: var(--ds-radius-sm); padding: var(--ds-space-3); display:flex; align-items:center; gap: var(--ds-space-2); color: var(--ds-text-secondary); font-size: 13px;"><span style="color:var(--ds-accent-terracotta);">03</span> Execute</div>
+            <div style="flex:1; border: var(--ds-border-hairline); border-radius: var(--ds-radius-sm); padding: var(--ds-space-3); display:flex; align-items:center; gap: var(--ds-space-2); color: var(--ds-text-secondary); font-size: 13px;"><span style="color:var(--ds-accent-terracotta);">04</span> Review</div>
+            <div style="flex:1; border: var(--ds-border-hairline); border-radius: var(--ds-radius-sm); padding: var(--ds-space-3); display:flex; align-items:center; gap: var(--ds-space-2); color: var(--ds-text-secondary); font-size: 13px;"><span style="color:var(--ds-accent-terracotta);">05</span> Deploy</div>
+          </div>
+        </div>
+        <div id="lab-tab-stack" class="ds-lab-tab-panel" style="display:none;">
+          <div style="font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ds-text-muted); margin-bottom: var(--ds-space-3);">Technical Stack</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-4);">
+            <div>
+              <div style="font-weight:600; color: var(--ds-text-primary); margin-bottom: var(--ds-space-2); font-size: 13px;">Agentic &amp; AI</div>
+              <div style="font-size: 13px; color: var(--ds-text-secondary); line-height: 1.6;">Multi-Model Routing · LLM APIs · Python · OpenCV · Scikit-learn · PyTorch</div>
+            </div>
+            <div>
+              <div style="font-weight:600; color: var(--ds-text-primary); margin-bottom: var(--ds-space-2); font-size: 13px;">Full-Stack Systems</div>
+              <div style="font-size: 13px; color: var(--ds-text-secondary); line-height: 1.6;">FastAPI · React · Node.js · Socket.IO · Async SQLAlchemy · Tailwind · PostgreSQL</div>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <div style="font-weight:600; color: var(--ds-text-primary); margin-bottom: var(--ds-space-2); font-size: 13px;">Cloud &amp; Infra · 3D Creative</div>
+              <div style="font-size: 13px; color: var(--ds-text-secondary); line-height: 1.6;">AWS · Azure · Docker · Linux · Render · WebGL/Canvas 3D · Blender · GLSL Shaders</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ds-drawer-footer">
+      <button class="ds-btn-primary" onclick="closeDrawer()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // ============ Drawer controls ============
+    const backdrop = document.getElementById('drawerBackdrop');
+    const archDrawer = document.getElementById('archDrawer');
+    const labDrawer = document.getElementById('labDrawer');
+    const archContent = document.getElementById('archContent');
+    const archTitle = document.getElementById('archTitle');
+
+    function openDrawer(drawerEl) {
+      backdrop.classList.add('open');
+      drawerEl.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      backdrop.classList.remove('open');
+      archDrawer.classList.remove('open');
+      labDrawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+
+    // ============ Architecture drawer content ============
+    const archData = {
+      aura: {
+        title: 'Aura — Architecture & Trade-offs',
+        diagram: 'React Client → Socket.IO Mesh → FastAPI (Room Governance) → SQLAlchemy + Redis → PostgreSQL',
+        decisions: [
+          'Authoritative host timestamps prevent client clock drift during seek/pause broadcasts.',
+          'Room-scoped Socket.IO namespaces isolate chat & queue bursts without global fan-out.',
+          'Redis 5-min TTL for ephemeral room state; PostgreSQL for persistent auth & queues.',
+        ],
+        stack: [
+          ['Frontend', 'React + Tailwind (Vercel Edge)'],
+          ['Real-time', 'Socket.IO (18ms event bus)'],
+          ['Backend', 'FastAPI + Async SQLAlchemy'],
+          ['Database', 'PostgreSQL + Redis'],
+          ['Infra', 'Docker · GitHub Actions · Render · Vercel'],
+        ],
+      },
+      resume: {
+        title: 'RoastMyResume — Architecture & Trade-offs',
+        diagram: 'React Uploader → FastAPI / Render → pypdf & python-docx → LLM Pipeline → Structured JSON',
+        decisions: [
+          'Strict Pydantic output schemas eliminate malformed LLM responses before reaching the UI.',
+          'In-memory stream parsing avoids disk writes; PII stays ephemeral per request.',
+          'Deterministic pre-processing normalizes two-column / table-heavy resume layouts.',
+        ],
+        stack: [
+          ['Frontend', 'React + Tailwind (Vercel)'],
+          ['Ingestion', 'pypdf · python-docx'],
+          ['Backend', 'FastAPI (Pydantic schemas)'],
+          ['AI', 'Structured LLM prompting'],
+          ['Infra', 'Render · Vercel'],
+        ],
+      },
+    };
+
+    function openArch(project) {
+      const data = archData[project];
+      archTitle.textContent = data.title;
+      archContent.innerHTML = `
+        <div style="font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ds-text-muted); margin-bottom: var(--ds-space-4);">System Architecture</div>
+        <div style="background: var(--ds-bg-surface-elevated); border: var(--ds-border-hairline); border-radius: var(--ds-radius-md); padding: var(--ds-space-6); margin-bottom: var(--ds-space-8); font-family: var(--ds-font-mono); font-size: 12px; color: var(--ds-text-secondary); line-height: 1.6;">
+          ${data.diagram}
+        </div>
+        <div style="font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ds-text-muted); margin-bottom: var(--ds-space-3);">3 Key Engineering Decisions</div>
+        <ol style="margin: 0 0 var(--ds-space-8) 0; padding-left: var(--ds-space-6); color: var(--ds-text-secondary); line-height: 1.8; font-size: 14px;">
+          ${data.decisions.map(d => `<li>${d}</li>`).join('')}
+        </ol>
+        <div style="font-family: var(--ds-font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ds-text-muted); margin-bottom: var(--ds-space-3);">Full-Stack Breakdown</div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; color: var(--ds-text-secondary);">
+          ${data.stack.map(([k, v]) => `
+            <tr style="border-bottom: var(--ds-border-hairline);">
+              <td style="padding: var(--ds-space-2) 0; font-weight: 600; color: var(--ds-text-primary);">${k}</td>
+              <td style="padding: var(--ds-space-2) 0; text-align: right;">${v}</td>
+            </tr>
+          `).join('')}
+        </table>
+      `;
+      openDrawer(archDrawer);
+    }
+
+    // ============ LabSheet controls ============
+    function openLab(tab) {
+      switchLabTab(tab);
+      labDrawer.classList.add('open');
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function switchLabTab(tab) {
+      // Update tab buttons
+      document.querySelectorAll('.ds-lab-tab').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+
+      // Update panels
+      document.querySelectorAll('.ds-lab-tab-panel').forEach(panel => panel.style.display = 'none');
+      document.getElementById('lab-tab-' + tab).style.display = 'block';
+    }
+
+    // ============ Copy email pill ============
+    function copyEmail() {
+      const email = 'parthapm2018@gmail.com';
+      navigator.clipboard.writeText(email).then(() => {
+        const pill = document.getElementById('copyPill');
+        const text = document.getElementById('pillText');
+        pill.classList.add('copied');
+        text.textContent = 'Copied ✓';
+        setTimeout(() => {
+          pill.classList.remove('copied');
+          text.textContent = email;
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

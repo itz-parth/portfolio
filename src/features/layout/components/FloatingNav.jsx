@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowUp, Command } from "lucide-react";
-import { navLinks } from "../content";
+import { navLinks } from "../../../content";
 
 export default function FloatingNav({ onNavigate, onOpenPalette }) {
   const [visible, setVisible] = useState(false);

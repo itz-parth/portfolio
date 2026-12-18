@@ -1,10 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from "react";
-import { ArrowRight, Command, Download, ExternalLink, Menu, X } from "lucide-react";
-import { heroStats, navLinks, profile } from "../content";
+import { useEffect, useState } from "react";
+import { ArrowRight, Download, ExternalLink, Menu, X } from "lucide-react";
+import { heroStats, navLinks, profile } from "../../../content";
 
-const SpatialCanvas = lazy(() => import("./SpatialCanvas"));
-
-export default function Hero({ onOpenPalette }) {
+export default function Hero() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [ctaOffset, setCtaOffset] = useState({ x: 0, y: 0 });
@@ -41,12 +39,9 @@ export default function Hero({ onOpenPalette }) {
   };
 
   return (
-    <section
-      id="top"
-      className="snap-band hero-surface mx-auto max-w-[1440px] overflow-hidden text-cream"
-    >
+    <section id="top" className="snap-band hero-surface mx-auto max-w-[1440px] overflow-hidden text-cream">
       <div className="grid lg:min-h-[100svh] lg:grid-cols-[minmax(0,1fr)_370px] xl:grid-cols-[minmax(0,1fr)_440px]">
-        {/* Left: positioning headline, 3D spatial lattice, portrait, CTAs & proof */}
+        {/* Left: headline, portrait, CTAs & proof */}
         <div className="relative flex flex-col overflow-hidden px-5 pb-10 pt-6 sm:px-10 lg:px-14 lg:pb-11 lg:pt-10 xl:px-16">
           {/* Drifting light and film grain behind the hero content */}
           <div
@@ -59,14 +54,12 @@ export default function Hero({ onOpenPalette }) {
             <span className="hero-grain" />
           </div>
 
-          {/* Subtle lazy-loaded 3D agentic lattice */}
+          {/* Subtle decorative accent grid */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-2 top-16 z-10 hidden size-[360px] opacity-45 lg:block xl:right-8 xl:size-[420px]"
+            className="pointer-events-none absolute right-2 top-16 z-10 hidden size-[360px] opacity-15 lg:block xl:right-8 xl:size-[420px]"
           >
-            <Suspense fallback={null}>
-              <SpatialCanvas wireframe className="size-full" />
-            </Suspense>
+            <div className="size-full rounded-3xl border border-cream/10 bg-gradient-to-br from-copper/10 to-transparent" />
           </div>
 
           <div className="reveal relative z-30 flex items-center justify-between gap-4">
@@ -86,17 +79,6 @@ export default function Hero({ onOpenPalette }) {
             </a>
 
             <div className="flex items-center gap-2">
-              {onOpenPalette && (
-                <button
-                  type="button"
-                  onClick={onOpenPalette}
-                  aria-label="Open command palette"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-cream/20 bg-espresso/40 px-2.5 font-mono text-[11px] text-cream/85 transition hover:border-cream/40 lg:hidden"
-                >
-                  <Command className="size-3.5" />
-                  <span>K</span>
-                </button>
-              )}
               <button
                 type="button"
                 onClick={() => setMenuOpen((open) => !open)}
@@ -194,10 +176,10 @@ export default function Hero({ onOpenPalette }) {
                 </span>
               </a>
               <a
-                href="#workflow"
+                href="#projects"
                 className="text-sm font-medium underline decoration-cream/40 underline-offset-4 transition hover:decoration-cream"
               >
-                See agentic workflow
+                View selected projects
               </a>
             </div>
 
@@ -230,18 +212,6 @@ export default function Hero({ onOpenPalette }) {
                 </a>
               ))}
             </nav>
-
-            {onOpenPalette && (
-              <button
-                type="button"
-                onClick={onOpenPalette}
-                title="Command Palette (Ctrl/Cmd + K)"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-cream/15 bg-cocoa px-2.5 py-1.5 font-mono text-[11px] text-sand transition hover:border-copper/45 hover:text-cream"
-              >
-                <Command className="size-3" />
-                <span>K</span>
-              </button>
-            )}
           </div>
 
           <div className="space-y-4">
